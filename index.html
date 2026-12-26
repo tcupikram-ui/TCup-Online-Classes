@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#6f7c4f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tea Cup">
+<meta name="apple-mobile-web-app-title" content="Online Classes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <!-- Sharing preview (Facebook, WhatsApp, LinkedIn, iMessage...).
      AFTER publishing on GitHub Pages, replace the two relative image URLs below with full URLs,
@@ -81,6 +81,12 @@ h1 small{display:block;font:700 clamp(1.4rem,3vw,2rem) Caveat,cursive;color:var(
 .level{--c:var(--olive);text-align:center;background:#fffdf9;border:3px solid var(--ink);border-radius:26px 12px 26px 12px;padding:22px 18px;box-shadow:7px 7px 0 var(--c)}
 .level:nth-child(2){--c:var(--rust)}.level:nth-child(3){--c:var(--brown)}
 .level h2{font-size:2.8rem;color:var(--c);line-height:1.1}
+.level.soon{--c:var(--sage);grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:16px;padding:30px 20px;border-radius:26px 12px 26px 12px;box-shadow:7px 7px 0 var(--c)}
+.level.soon h2{font-size:2.4rem;margin:0}
+.soon-badge{display:inline-flex;align-items:center;gap:8px;background:var(--c);color:#fff;border:2px solid var(--ink);border-radius:30px;padding:6px 20px;font:600 1rem Fredoka,Cairo,sans-serif}
+.soon-tracks{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.soon-tracks .track{background:var(--tan);border:2px solid var(--ink);border-radius:22px;padding:6px 24px;font:600 1.1rem Fredoka,Cairo,sans-serif;color:var(--ink)}
+.cefr{font:700 1.15rem Fredoka,Cairo,sans-serif;color:var(--c);letter-spacing:3px}
 summary{list-style:none;cursor:pointer;display:inline-block;margin-top:14px;padding:10px 22px;border-radius:30px;background:var(--c);color:#fff;font-weight:500}
 summary::-webkit-details-marker{display:none}
 .info{margin-top:16px;border-top:2px dashed var(--tan);padding-top:12px;text-align:start}
@@ -251,6 +257,12 @@ body.is-app .install,body.is-app .install-card{display:none!important}
     <section class="level"><h2>5AP</h2><details><summary>Click for details</summary><div class="info"><h3>Days</h3><p>Friday and Saturday</p><h3>Hours</h3><p>10:00 – 11:00</p><p>8 sessions a month, 1 hour each</p><h3>Payment</h3><p>3,000 DZD per month</p><p>Groups of 10 students maximum</p></div></details></section>
     <section class="level"><h2>BEM</h2><details><summary>Click for details</summary><div class="info"><h3>Days</h3><p>Friday and Saturday</p><h3>Hours</h3><p>14:30 – 16:00</p><p>8 sessions a month, 1 h 30 min each</p><h3>Payment</h3><p>4,000 DZD per month</p><p>Groups of 10 students maximum</p></div></details></section>
     <section class="level"><h2>BAC</h2><details><summary>Click for details</summary><div class="info"><h3>Days</h3><p>Friday and Saturday</p><h3>Hours</h3><p>16:30 – 18:00</p><p>8 sessions a month, 1 h 30 min each</p><h3>Payment</h3><p>4,000 DZD per month</p><p>Groups of 10 students maximum</p></div></details></section>
+    <section class="level soon" aria-label="English Levels — coming soon">
+      <h2>English Levels</h2>
+      <span class="soon-badge"><span aria-hidden="true">🔒</span> Soon</span>
+      <div class="soon-tracks"><span class="track">Kids</span><span class="track">Adults</span></div>
+      <div class="cefr">A1 · A2 · B1 · B2</div>
+    </section>
   </div>
   <button class="sign" data-book>Book the session</button>
   <section class="install-card" id="installCard">
@@ -366,6 +378,10 @@ const WORDS={
  "5AP":["5AP","الخامسة ابتدائي"],
  "BEM":["BEM","شهادة التعليم المتوسط"],
  "BAC":["BAC","البكالوريا"],
+ "English Levels":["Niveaux d’anglais","مستويات الإنجليزية"],
+ "Kids":["Enfants","أطفال"],
+ "Adults":["Adultes","بالغون"],
+ "Soon":["Bientôt","قريباً"],
  "Click for details":["Voir les détails","اضغط للتفاصيل"],
  "Days":["Jours","الأيام"],
  "Hours":["Horaires","التوقيت"],
