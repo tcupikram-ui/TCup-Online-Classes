@@ -1,0 +1,39 @@
+{
+  "name": "Tea Cup Online Classes",
+  "short_name": "Tea Cup",
+  "description": "Learn English with Ms Ikram Boudaoud — 5AP, BEM and BAC online classes. Brew your fluency, one cup at a time.",
+  "lang": "en",
+  "dir": "auto",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#faf7f1",
+  "theme_color": "#6f7c4f",
+  "categories": ["education"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    {
+      "src": "og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Tea Cup Online Classes with Ms Ikram Boudaoud"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book a session",
+      "short_name": "Book",
+      "description": "Open the booking form",
+      "url": "./index.html?book=1",
+      "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96", "type": "image/png" }]
+    }
+  ]
+}
