@@ -19,15 +19,16 @@
 <meta property="og:url" content="https://classes.ikrambd.com/">
 <meta property="og:title" content="Online Classes | Ms Ikram Boudaoud">
 <meta property="og:description" content="Learn English online for 5AP, BEM and BAC. Brew your fluency, one cup at a time.">
-<meta property="og:image" content="https://classes.ikrambd.com/og-image.png">
-<meta property="og:image:secure_url" content="https://classes.ikrambd.com/og-image.png">
+<meta property="og:image" content="https://classes.ikrambd.com/og-image.jpg">
+<meta property="og:image:secure_url" content="https://classes.ikrambd.com/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Online Classes with Ms Ikram Boudaoud — Brew Your Fluency">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Online Classes | Ms Ikram Boudaoud">
 <meta name="twitter:description" content="Learn English online for 5AP, BEM and BAC. Brew your fluency, one cup at a time.">
-<meta name="twitter:image" content="https://classes.ikrambd.com/og-image.png">
+<meta name="twitter:image" content="https://classes.ikrambd.com/og-image.jpg">
 <!-- Installable app (PWA) + icons -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -210,6 +211,16 @@ body.is-app .install,body.is-app .install-card{display:none!important}
 #mute{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:20;width:44px;height:44px;border-radius:50%;border:2px solid var(--tan);background:linear-gradient(135deg,var(--rust),#6b3419);color:#fff3dd;font-size:1.15rem;line-height:1;cursor:pointer;box-shadow:0 6px 14px rgba(74,38,20,.35);transition:transform .25s}
 #mute:hover{transform:scale(1.1)}
 #mute:focus-visible{outline:4px solid var(--sage);outline-offset:3px}
+#inapp{position:fixed;inset:0;z-index:60;background:rgba(46,27,16,.66);display:flex;align-items:center;justify-content:center;padding:22px}
+#inapp[hidden]{display:none}
+.inapp-card{background:#fffdf9;border:4px solid var(--ink);border-radius:24px;max-width:460px;width:100%;padding:26px 24px;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.28)}
+.inapp-card b{font-size:1.4rem}
+.inapp-card p{margin:12px 0 0;color:var(--brown);line-height:1.45}
+.inapp-acts{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.inapp-acts button{font:600 1rem Fredoka,Cairo,sans-serif;border:2px solid var(--ink);border-radius:30px;padding:11px 22px;cursor:pointer}
+#inappOpen{background:var(--olive);color:#fff}
+#inappClose{background:#fff;color:var(--ink)}
+.inapp-tip{margin-top:14px;color:var(--rust);font-size:.9rem}
 </style>
 </head>
 <body translate="no" class="notranslate">
@@ -321,6 +332,17 @@ body.is-app .install,body.is-app .install-card{display:none!important}
   <p>Click the install icon in the address bar, or open ⋮ → “Install Tea Cup”.</p>
   <p class="install-note">Tip: if this does not work, make sure you opened the site over https:// (GitHub Pages), not as a local file.</p>
 </dialog>
+<div id="inapp" role="dialog" aria-modal="true" aria-label="Open in your browser" hidden>
+  <div class="inapp-card">
+    <b>Open in your browser</b>
+    <p>You are viewing inside an app's built-in browser. For the best experience, open this site in Chrome or Safari.</p>
+    <div class="inapp-acts">
+      <button type="button" id="inappOpen">Open in browser</button>
+      <button type="button" id="inappClose">Continue anyway</button>
+    </div>
+    <p class="inapp-tip" id="inappTip" hidden>On iPhone: tap Share → “Open in Safari”.</p>
+  </div>
+</div>
 <script>
 // Booking sections: two options (Confirmed paid / Trial free). The Google form is
 // embedded directly inside this popup — it only loads after the visitor taps
@@ -400,6 +422,11 @@ const WORDS={
  "Add a shortcut to your home screen or desktop — it opens fullscreen like a real app, with no browser tabs.":["Ajoutez un raccourci sur votre écran d’accueil ou votre bureau — l’application s’ouvre en plein écran, sans onglets du navigateur.","أضف اختصاراً إلى شاشتك الرئيسية أو سطح المكتب — يفتح التطبيق بملء الشاشة دون علامات تبويب المتصفح."],
  "Install app":["Installer l’application","تثبيت التطبيق"],
  "Share":["Partager","مشاركة"],
+ "Open in your browser":["Ouvrir dans votre navigateur","افتح في متصفحك"],
+ "You are viewing inside an app's built-in browser. For the best experience, open this site in Chrome or Safari.":["Vous consultez le site dans le navigateur intégré d’une application. Pour une meilleure expérience, ouvrez ce site dans Chrome ou Safari.","أنت تتصفح داخل متصفح مدمج في التطبيق. للحصول على أفضل تجربة، افتح هذا الموقع في Chrome أو Safari."],
+ "Open in browser":["Ouvrir dans le navigateur","افتح في المتصفح"],
+ "Continue anyway":["Continuer quand même","متابعة على أي حال"],
+ "On iPhone: tap Share → “Open in Safari”.":["Sur iPhone : touchez Partager → « Ouvrir dans Safari ».","على iPhone: اضغط مشاركة ← «فتح في Safari»."],
  "Install the app":["Installer l’application","تثبيت التطبيق"],
  "On Android (Chrome)":["Sur Android (Chrome)","على Android (Chrome)"],
  "Open the ⋮ menu, then tap “Install app” or “Add to Home screen”.":["Ouvrez le menu ⋮, puis touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ».","افتح قائمة ⋮ ثم اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»."],
@@ -599,6 +626,27 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 }
 // Shortcut from the installed app's long-press menu (“Book a session”): open the form directly
 if (new URLSearchParams(location.search).has('book')) { show('confirmed'); modal.showModal(); }
+
+// In-app browser prompt: when the link is opened inside Messenger / Instagram /
+// Telegram / WhatsApp etc., show a notice to open it in the real browser instead.
+(function(){
+  const ua = navigator.userAgent || '';
+  const inApp = /FBAN|FBAV|Instagram|Messenger|Telegram|WhatsApp|Line|Pinterest|Snapchat|LinkedIn|TikTok|BytedanceWebview|microMessenger/i.test(ua);
+  if (!inApp) return;
+  const bar = document.getElementById('inapp'); if (!bar) return;
+  bar.hidden = false;
+  const isAndroid = /Android/i.test(ua);
+  const tip = document.getElementById('inappTip');
+  document.getElementById('inappOpen').onclick = () => {
+    if (isAndroid) {
+      // best-effort: open the external browser on Android
+      location.href = 'intent://classes.ikrambd.com/#Intent;scheme=https;action=android.intent.action.VIEW;end;';
+    } else if (tip) {
+      tip.hidden = false; // iOS has no auto-open; tell the user how
+    }
+  };
+  document.getElementById('inappClose').onclick = () => { bar.hidden = true; };
+})();
 </script>
 </body>
 </html>
