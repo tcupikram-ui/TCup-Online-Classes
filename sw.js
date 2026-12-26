@@ -2,7 +2,7 @@
    Makes the site installable as an app and keeps it working offline
    after the first visit. Bump CACHE_VERSION whenever index.html,
    the icons or this file change, so visitors get the new version. */
-const CACHE_VERSION = "tea-cup-v1";
+const CACHE_VERSION = "tea-cup-v2";
 const CORE = [
   "./",
   "./index.html",
@@ -13,7 +13,10 @@ const CORE = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./og-image.png"
+  "./og-image.png",
+  "./English.m4a",
+  "./French.m4a",
+  "./Arabic.m4a"
 ];
 
 self.addEventListener("install", (event) => {
