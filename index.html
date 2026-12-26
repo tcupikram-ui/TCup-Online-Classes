@@ -540,12 +540,17 @@ const isStandalone = matchMedia('(display-mode: standalone)').matches || window.
 if (isStandalone && !fromMainSite) document.body.classList.add('is-app');
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
 addEventListener('appinstalled', () => { deferredInstall = null; document.body.classList.add('is-app'); });
-async function installApp() {
-  if (!deferredInstall) { installHelp.showModal(); return; } // iPhone / iPad / Firefox: show manual steps
-  const ev = deferredInstall; deferredInstall = null;
-  ev.prompt();
-  const choice = await ev.userChoice.catch(() => null);
-  if (choice && choice.outcome === 'accepted') document.body.classList.add('is-app');
+// Install directly (native prompt) wherever the browser supports it.
+// Instructions are shown ONLY as a fallback for devices with no install API
+// (iPhone/iPad Safari, Firefox) — never on Chrome/Edge/Android/desktop.
+function installApp() {
+  if (deferredInstall) {
+    const ev = deferredInstall; deferredInstall = null;
+    ev.prompt();                                  // direct install, no instructions
+    if (ev.userChoice) ev.userChoice.then(r => { if (r.outcome === 'accepted') document.body.classList.add('is-app'); });
+    return;
+  }
+  installHelp.showModal();                        // unsupported device: show steps
 }
 document.getElementById('installBtn').onclick = installApp;
 document.getElementById('installDock').onclick = installApp;
