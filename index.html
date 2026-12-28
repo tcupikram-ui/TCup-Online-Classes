@@ -221,6 +221,25 @@ body.is-app .install,body.is-app .install-card{display:none!important}
 #inappOpen{background:var(--olive);color:#fff}
 #inappClose{background:#fff;color:var(--ink)}
 .inapp-tip{margin-top:14px;color:var(--rust);font-size:.9rem}
+/* Shadow Reading hanging note */
+.sr{position:fixed;top:0;left:calc(100% - 234px);width:150px;z-index:40;display:flex;flex-direction:column;align-items:center;transform-origin:top center;transition:left 1s cubic-bezier(.45,0,.2,1);animation:srSway 1.5s ease-in-out 0s 2}
+@keyframes srSway{0%,100%{transform:rotate(0)}25%{transform:rotate(3.5deg)}75%{transform:rotate(-3.5deg)}}
+.sr-thread{display:block;width:2px;height:34px;background:var(--ink);border-radius:1px;transition:height 1s cubic-bezier(.45,0,.2,1)}
+.sr-paper{position:relative;width:130px;background:#fffdf9;border:3px solid var(--ink);border-radius:12px;box-shadow:4px 5px 0 var(--sage);padding:9px 8px;cursor:pointer;text-align:center;transition:width .45s ease}
+.sr-fold{display:block;font:600 .95rem Fredoka,Cairo,sans-serif;color:var(--ink)}
+.sr.open .sr-fold{display:none}
+.sr-body{display:block}
+.sr-body[hidden]{display:none}
+.sr-close{position:absolute;top:-13px;right:-13px;width:30px;height:30px;border-radius:50%;background:var(--rust);color:#fff;border:2px solid var(--ink);font-size:.9rem;line-height:1;cursor:pointer}
+.sr-text{display:block;font:600 1.05rem Fredoka,Cairo,sans-serif;color:var(--ink);margin:6px 0 12px}
+.sr-start{display:inline-block;background:var(--rust);color:#fff;text-decoration:none;font:600 1rem Fredoka,Cairo,sans-serif;border:2px solid var(--ink);border-radius:30px;padding:9px 26px;box-shadow:0 4px 0 var(--ink)}
+.sr-start:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.sr.open{left:calc(50% - 75px);animation:none}
+.sr.open .sr-thread{height:calc(50vh - 60px)}
+.sr.open .sr-paper{width:min(300px,calc(100vw - 120px))}
+.sr-paper:focus-visible,.sr-close:focus-visible,.sr-start:focus-visible{outline:4px solid var(--sage);outline-offset:3px}
+[dir=rtl] .sr-body{direction:rtl}
+@media(prefers-reduced-motion:reduce){.sr,.sr-thread,.sr-paper{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body translate="no" class="notranslate">
@@ -343,6 +362,17 @@ body.is-app .install,body.is-app .install-card{display:none!important}
     <p class="inapp-tip" id="inappTip" hidden>On iPhone: tap Share → “Open in Safari”.</p>
   </div>
 </div>
+<div class="sr" id="shadowNote">
+  <span class="sr-thread" aria-hidden="true"></span>
+  <div class="sr-paper" id="srPaper" role="button" tabindex="0" aria-expanded="false" aria-controls="srBody">
+    <span class="sr-fold">Shadow Reading</span>
+    <span class="sr-body" id="srBody" hidden>
+      <button type="button" class="sr-close" id="srClose" aria-label="Close">✕</button>
+      <span class="sr-text">Practice your pronunciation with Miss Ikram</span>
+      <a class="sr-start" href="milk_bar_shadow_reading.html">Start reading</a>
+    </span>
+  </div>
+</div>
 <script>
 // Booking sections: two options (Confirmed paid / Trial free). The Google form is
 // embedded directly inside this popup — it only loads after the visitor taps
@@ -404,6 +434,9 @@ const WORDS={
  "Kids":["Enfants","أطفال"],
  "Adults":["Adultes","بالغون"],
  "Soon":["Bientôt","قريباً"],
+ "Shadow Reading":["Lecture en écho","قراءة الظل"],
+ "Practice your pronunciation with Miss Ikram":["Entraînez votre prononciation avec Miss Ikram","تدرّب على النطق مع الأستاذة إكرام"],
+ "Start reading":["Commencer la lecture","ابدأ القراءة"],
  "Click for details":["Voir les détails","اضغط للتفاصيل"],
  "Days":["Jours","الأيام"],
  "Hours":["Horaires","التوقيت"],
@@ -647,6 +680,24 @@ if (new URLSearchParams(location.search).has('book')) { show('confirmed'); modal
   };
   document.getElementById('inappClose').onclick = () => { bar.hidden = true; };
 })();
+
+// Shadow Reading hanging note: sway, drop to center, unfold; ✕ / Escape / click-outside close.
+const sr = document.getElementById('shadowNote'), srPaper = document.getElementById('srPaper'),
+      srClose = document.getElementById('srClose'), srBody = document.getElementById('srBody');
+let srOpen = false;
+function setSr(open){
+  srOpen = open;
+  sr.classList.toggle('open', open);
+  srPaper.setAttribute('aria-expanded', open ? 'true' : 'false');
+  srPaper.tabIndex = open ? -1 : 0;
+  srBody.hidden = !open;
+  if (open) srClose.focus(); else srPaper.focus({ preventScroll: true });
+}
+srPaper.addEventListener('click', () => { if (!srOpen) setSr(true); });
+srPaper.addEventListener('keydown', e => { if (!srOpen && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setSr(true); } });
+srClose.addEventListener('click', e => { e.stopPropagation(); setSr(false); });
+document.addEventListener('click', e => { if (srOpen && !e.target.closest('#shadowNote')) setSr(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && srOpen) setSr(false); });
 </script>
 </body>
 </html>
